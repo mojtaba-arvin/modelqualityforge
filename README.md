@@ -1,18 +1,48 @@
-# GitHub Repository Bootstrap
+# ModelQualityForge
 
-[GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
+**Status: DEFER standalone repository/package; PACKAGE/EXTEND by default.**
 
-**A GitHub-native foundation for repository standards and agent work recovery—without surrendering repository ownership to an external control plane.**
+ModelQualityForge is a provisional label for a cross-cutting model-evaluation and release-quality capability. Its proposed purpose is to provide reusable evaluation datasets, task-specific metrics, regression tests, human review, version references, drift monitoring, safety tests, release gates, and traceable evidence for AI-enabled products.
 
-A conventional repository template solves the first day of a project. Bootstrap addresses two harder lifecycle problems: safely evolving shared engineering standards, and giving AI agents durable, recoverable work state without introducing an external state service or transferring repository ownership.
+This repository currently exists, but its existence does not authorize a standalone product, package, service, or implementation, and it is not an approved canonical package home. The current disposition is to extend an existing owner or distribute the smallest suitable package, SDK, adapter, or contract only after the package-entry criteria are satisfied.
 
-This repository is both the maintained implementation and the canonical GitHub template source. It supports three deliberate workflows:
+No canonical maintainer, confirmed adopter, product form (library/CLI/service), stable versioned contract, dependency policy, supported runtime, external identifier, or independent service lifecycle is established. Consumer mappings are planned, not verified adopters.
 
-- **Initialize** new repositories from a reusable engineering baseline.
-- **Adopt** existing repositories through read-only assessment and a reviewable pull request, without recreating the project.
-- **Update** shared, explicitly managed files from an immutable Bootstrap revision through a deterministic plan and destination pull request.
+## Capability documentation
 
-The design is ownership-aware: shared files can evolve, while project-owned files, owner-managed settings, and independently managed components remain outside the updater's write authority.
+- [Capability overview](docs/capability/overview.md)
+- [Capability scope and ownership boundaries](docs/capability/scope.md)
+- [Evaluation and evidence requirements](docs/capability/evaluation-and-evidence.md)
+- [Data governance and readiness](docs/capability/governance.md)
+- [Research landscape](docs/capability/research-landscape.md)
+- [Competitive landscape](docs/capability/competitive-landscape.md)
+- [Naming status](docs/capability/naming.md)
+- [Package-entry discovery questions](docs/capability/discovery-questions.md)
+- [Capability documentation index](docs/capability/README.md)
+- [Project positioning and GitHub metadata](docs/project-positioning.md)
+
+## Repository disposition
+
+This repository is a documentation/disposition record pending explicit authorization and an accountable canonical owner. It must not be treated as a standalone product repository or as the default place to implement shared evaluation code.
+
+The preferred disposition remains **PACKAGE/EXTEND**:
+1. Assign an accountable canonical maintainer and repository owner.
+2. Confirm at least two concrete consumers with explicit maintainer confirmation.
+3. Define a stable versioned contract, dependency policy, supported runtimes, compatibility, and deprecation strategy.
+4. Provide consumer-facing acceptance tests and conformance fixtures.
+5. Prove that a package, SDK, adapter, or contract is the smallest suitable distribution form.
+
+No standalone service is justified without independent deployment and versioning evidence.
+
+## Repository guidance
+
+This repository retains local engineering, security, and agent-recovery guidance. See [AGENTS.md](AGENTS.md), [repository governance](docs/repository-governance.md), [branch naming policy](docs/branch-naming-policy.md), and [commit message policy](docs/commit-message-policy.md) before making changes.
+
+The inherited repository-template and agent-recovery documents describe repository maintenance workflows only. They are not ModelQualityForge capability architecture and do not authorize a product implementation.
+
+## Inherited repository template and maintenance baseline
+
+The following sections preserve the repository's inherited engineering, adoption, and governance guidance. They describe repository maintenance conventions, not the shared model-evaluation capability.
 
 ## Why this exists
 
@@ -45,20 +75,24 @@ Agents can crash, lose context, or run concurrently. Bootstrap does not solve th
 
 This makes recovery independent of an individual agent's memory. A replacement agent can read the repository-owned index and continue from the recorded refs, while the repository retains the only write authority for the shared snapshot. The index is eventually consistent—not a transactional event ledger—and the design does not promise zero duplicate risk during the refresh gap. See [Pending Work Recovery and Auto-merge Lifecycle](docs/architecture/pending-work-recovery.md) for triggers, schema, permissions, consistency limits, and recovery rules.
 
-## Product scope
+## Shared capability scope
 
-See [project positioning and repository metadata](docs/project-positioning.md) for the product problem, intended audience, evidence-based category positioning, and recommended GitHub About metadata.
+The proposed capability is cross-cutting developer/QA infrastructure. It provides reusable evaluation and release-quality evidence; it does not make domain acceptance decisions or replace product-specific safety validation.
 
-The product is a **repository template with safe maintenance and repository-native agent recovery**, not a repository fleet manager or autonomous agent runtime.
+- Versioned, permissioned evaluation datasets with provenance, labels, and split isolation.
+- Configurable task-specific metrics for extraction, retrieval, forecasting, vision, speech, classification, and generation.
+- Regression suites with golden, adversarial, multilingual, and release-to-release cases.
+- Human annotation, adjudication, disagreement tracking, and reviewer audit trails.
+- References to model, prompt, embedding, dataset, and configuration versions.
+- Runtime quality proxies and monitoring for latency, cost, failures, drift, and data quality.
+- Safety tests for policy boundaries, refusal/abstention, privacy leakage, and permission checks.
+- Release gates with explicit thresholds, canary evaluation, rollback evidence, and approval hooks.
+- Traceable input/output evidence with sensitive-data redaction and tenant isolation.
 
-- Each destination repository remains independent and does not need this repository or the Gateway at runtime.
-- Shared updates are limited to explicitly `bootstrap-managed` paths.
-- Project-owned and owner-managed files/settings are preserved.
-- Shared changes are pinned, reviewed in a destination pull request, and validated by that destination's own CI.
-- Agent recovery requires no external database, hosted state server, fleet dashboard, or external queue. GitHub Issues and Actions provide the repository-local state and serialized writer path.
-- A configured Gateway may optionally handle privileged cross-repository operations; it is not the writer or storage layer for the Pending Work snapshot.
+Each consuming product owns its data, domain test cases, acceptance thresholds, UX, policy, final decisions, and regulated/safety approval. A passing generic benchmark does not establish clinical, legal, safety, financial, or other domain acceptance. Evaluation data must not be used for training without explicit dataset-governance approval.
 
-See [the accepted template maintenance architecture](docs/architecture/template-maintenance.md), [existing-repository adoption architecture](docs/architecture/bootstrap-adoption-architecture.md), [adoption program #149](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/149), and [template maintenance issue #19](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/19).
+**No capability implementation is authorized here.** Product form, contract, package, API, schema, runtime, provider, deployment, release, and architecture remain unresolved.
+
 
 ## Create a new repository
 
